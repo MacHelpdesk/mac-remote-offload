@@ -4,7 +4,7 @@
 
 與 [`mac-icloud-offload`](https://github.com/MacHelpdesk/mac-icloud-offload)、[`mac-disk-space`](https://github.com/MacHelpdesk/mac-disk-space) 同一個系列：先量測，再判讀，最後才動手。
 
-> **狀態：v0.1.0。** 整個流程在 macOS 27.4 對另一台 macOS 27.3 的 Mac 實測過，包括一次 91 個檔案、303 GB 的實跑，細目見〈驗證到哪裡〉。另一台 Mac 中途離線、外接碟被拔掉、由 skill 在 Claude Code 裡從頭跑到尾，都還沒有驗證。
+> **狀態：v0.1.1。** 整個流程在 macOS 27.4 對另一台 macOS 27.3 的 Mac 實測過，包括一次 91 個檔案、303 GB 的實跑，細目見〈驗證到哪裡〉。另一台 Mac 中途離線、外接碟被拔掉、由 skill 在 Claude Code 裡從頭跑到尾，都還沒有驗證。
 
 ## 它解決什麼
 
@@ -134,7 +134,7 @@ for t in tests/test_*.sh; do /bin/bash "$t" || break; done
 
 - 整個流程兩次，每次兩到三個自造檔（23 到 34 MB），檔名含空白、中文、以 `-` 開頭：規劃、複製、比對、刪除、查詢、搬回，搬回來後內容相同。
 - 把另一台 Mac 上那一份改掉一個位元組（大小不變）之後，`remove` 沒有刪本機那一份。
-- 這台的 rsync 3.4.4 對另一台 Mac 內建的 openrsync，兩個方向都能傳。
+- 這台的 rsync 3.4.4 對另一台 Mac 內建的 openrsync，兩個方向都能傳。兩邊都是內建的 openrsync 時只有測試驗過（CI 的機器沒有別的 rsync），沒有對真的另一台 Mac 跑過。
 - 新建的目的地資料夾模式是 `700`。
 - 一次實跑：91 個檔案、303.4 GB（最大的 15 GB），全部進了搬移紀錄並刪除本機那一份。過程中連線斷了十幾次：單一連線的版本重試五次後只傳完 18 個，改成每批約 8 GB、每批一條新連線之後傳完其餘 73 個。連線為什麼會斷沒有查出來。
 
