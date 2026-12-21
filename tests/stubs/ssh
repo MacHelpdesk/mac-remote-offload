@@ -1,0 +1,6 @@
+#!/bin/bash
+# stand-in for ssh in tests: "ssh HOST COMMAND..." runs COMMAND in a shell on this Mac, so
+# the "other Mac" is a folder here. $SSH_DOWN set: fails like an unreachable host.
+[ -n "${SSH_DOWN:-}" ] && exit 255
+shift
+exec /bin/sh -c "$*"

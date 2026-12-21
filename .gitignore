@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+*.tmp
+*~
+.remember/
+.claude/.idd/
+
+# Personal settings, plans and records never belong in this repository.
+# They live in ~/.config/mac-remote-offload/; see README.md.
+records/
+plans/
+*.record.tsv
+*.removed.tsv

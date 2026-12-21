@@ -1,0 +1,6 @@
+#!/bin/bash
+# stand-in for plugin/scripts/package.js in tests: yes for a path under a folder named
+# *.bundle, no line at all for a path holding "noanswer", no otherwise.
+while IFS= read -r p; do
+  case "$p" in *noanswer*) ;; *.bundle/*) printf 'yes\t%s\n' "$p" ;; *) printf 'no\t%s\n' "$p" ;; esac
+done

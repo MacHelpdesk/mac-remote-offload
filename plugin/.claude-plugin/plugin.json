@@ -1,0 +1,21 @@
+{
+  "name": "mac-remote-offload",
+  "version": "0.1.0",
+  "description": "把影音檔經 SSH 搬到另一台 Mac 的磁碟（例如接在那台 Mac 上的外接碟）：複製過去，兩邊的 SHA-256 相同才寫進本機的搬移紀錄，紀錄裡有的檔案才會被刪除本機那一份，刪除前再算一次另一台 Mac 上那一份的 SHA-256。搬移紀錄寫明每個檔案原本的路徑、在另一台 Mac 上的路徑與 checksum，之後可以查某個檔案在哪、照紀錄搬回原位。複製與刪除都先用固定的確認格式給使用者看，同意才做。另一台機器要是 Mac、用 SSH 金鑰登入。在 macOS 27.4 對 macOS 27.3 實測。",
+  "author": {
+    "name": "Che Cheng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "macos",
+    "ssh",
+    "rsync",
+    "storage",
+    "disk-space",
+    "video",
+    "audio",
+    "archive",
+    "checksum",
+    "confirmation"
+  ]
+}
