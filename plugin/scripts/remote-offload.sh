@@ -587,8 +587,15 @@ restore() {
     # which is removed.
     stage="$CONF/staging.$$"
     rm -rf "$stage"; mkdir -p -m 700 "$stage" || die "cannot create $stage" 2
-    $RSYNC -t --no-links --from0 --files-from="$TMPD/back" -e "$SSH" "$HOST:$DEST/" "$stage/" >&2 ||
-      echo "restore: the transfer ended with an error; only files whose sums match the record count" >&2
+    # Only files that are on the other Mac now are asked for: the rsync that ships with
+    # macOS gives up on the whole list when one listed file is missing.
+    cut -f3 "$TMPD/back-rows" | sed 's|^/||' > "$TMPD/back-rel"
+    sizes_there "$HOST" "$DEST" "$TMPD/back-rel" "$TMPD/back-there" || die "could not find out which files are on $HOST" 2
+    cut -f2 "$TMPD/back-there" | tr '\n' '\0' > "$TMPD/back"
+    if [ -s "$TMPD/back" ]; then
+      $RSYNC -t --no-links --from0 --files-from="$TMPD/back" -e "$SSH" "$HOST:$DEST/" "$stage/" >&2 ||
+        echo "restore: the transfer ended with an error; only files whose sums match the record count" >&2
+    fi
     while IFS='	' read -r sha size src; do
       stopped && break
       got="$stage$src"; dir="$(dirname "$src")"
